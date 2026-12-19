@@ -120,6 +120,7 @@ Herramientas: `nmap`, Burp Suite, `netcat`, SSH, GTFOBins.
 | `app/`, `nginx/`, `Dockerfile`, `supervisord.conf` | La aplicación y el contenedor. |
 | `docs/img/` | Capturas del write-up y carrusel de la publicación. |
 | `.github/workflows/` | CI/CD: construye y publica la imagen Docker en cada push. |
+| [`DEVOPS.md`](DEVOPS.md) | Cómo se contenedoriza y publica el laboratorio (Docker, Git, pipeline, registro). |
 | `BRIEFING.md`, `KALI-SETUP.md`, `PISTAS.md` | El encargo, el montaje de Kali y pistas escalonadas. |
 | `_solucion_/WALKTHROUGH.md` | Solución paso a paso. |
 
