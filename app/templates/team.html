@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% set active = 'team' %}
+{% block title %}Equipo · {{ app_name }}{% endblock %}
+{% block heading %}Equipo{% endblock %}
+{% block body %}
+<h1 class="page-h">Equipo</h1>
+<p class="page-sub">Las personas de tu workspace.</p>
+<div class="card">
+  {% for m in members %}
+    <div class="member">
+      <span class="avatar">{{ (m.display or m.username)[0]|upper }}</span>
+      <div style="min-width:0">
+        <div class="nm">{{ m.display }}</div>
+        <div class="rl">{{ m.title }} · @{{ m.username }}</div>
+      </div>
+      <a class="link" href="/card/{{ m.username }}">
+        Share Card
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}

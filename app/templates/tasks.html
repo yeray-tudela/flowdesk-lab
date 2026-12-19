@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+{% set active = 'tasks' %}
+{% block title %}Tareas · {{ app_name }}{% endblock %}
+{% block heading %}Tareas{% endblock %}
+{% block body %}
+<h1 class="page-h">Mis tareas</h1>
+<p class="page-sub">Organiza lo que tienes entre manos hoy.</p>
+
+<div class="card">
+  <h3 style="margin-bottom:12px">Nueva tarea</h3>
+  <form method="post">
+    <input class="input" name="title" placeholder="¿Qué hay que hacer?">
+    <label>Detalles</label>
+    <textarea class="input" name="body" placeholder="Añade contexto, enlaces o criterios de aceptación…"></textarea>
+    <div style="height:16px"></div>
+    <button class="btn btn-primary" type="submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Crear tarea</button>
+  </form>
+</div>
+
+<div class="card">
+  {% if tasks %}
+    {% for t in tasks %}
+      <div class="task">
+        <span class="check"></span>
+        <div style="flex:1;min-width:0">
+          <h4>{{ t.title }}</h4>
+          <p>{{ t.body }}</p>
+        </div>
+        <span class="pill {{ 'pill-done' if t.status=='Completada' else ('pill-doing' if t.status=='En curso' else 'pill-todo') }}">{{ t.status }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">Aún no tienes tareas. Crea la primera arriba.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+services:
+  flowdesk:
+    build: .
+    image: flowdesk-lab
+    container_name: flowdesk-lab
+    hostname: flowdesk-web-01
+    ports:
+      - "8080:80"     # http  -> web vulnerable   (host 8080)
+      - "8443:443"    # https -> web vulnerable   (host 8443)
+      - "2222:22"     # ssh   -> movimiento lateral (host 2222)
+    restart: unless-stopped
+    # Sin privilegios extra: toda la escalada se consigue DENTRO del lab.
